@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion - EcoCollect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+      <a href="./index.html" class="brand">
+        <div class="logo">🌱</div>
+        <div class="title">EcoCollect</div>
+      </a>
+      <nav class="nav">
+        <a href="./index.html" class="btn link">Accueil</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="display:grid; place-items:center; min-height: calc(100vh - 80px); padding: 40px 16px;">
+    <div class="card" style="width:100%; max-width:440px; padding:40px; box-shadow: var(--shadow-xl);">
+      <div style="text-align: center; margin-bottom: 32px;">
+        <div style="font-size: 48px; margin-bottom: 16px;">👋</div>
+        <h1 style="margin:0 0 8px; font-size: 28px; color: var(--foreground);">Bienvenue !</h1>
+        <p style="margin:0; color:#718096; font-size: 15px;">Connectez-vous pour accéder à votre espace</p>
+      </div>
+      <form id="loginForm" class="grid" style="gap:20px;">
+        <div>
+          <label for="email" style="display: block; margin-bottom: 8px; font-weight: 600; color: var(--foreground); font-size: 14px;">Adresse email</label>
+          <input id="email" class="input" type="email" required placeholder="vous@ecocollect.com" style="font-size: 15px;">
+        </div>
+        <div>
+          <label for="password" style="display: block; margin-bottom: 8px; font-weight: 600; color: var(--foreground); font-size: 14px;">Mot de passe</label>
+          <input id="password" class="input" type="password" required placeholder="••••••••" style="font-size: 15px;">
+        </div>
+        <div id="error" class="alert destructive hidden" style="margin: 0;">Identifiants invalides</div>
+        <button class="btn" type="submit" style="width: 100%; padding: 14px; font-size: 16px; margin-top: 8px;">Se connecter</button>
+        <div style="text-align: center; font-size:15px; color: #718096;">
+          Pas encore de compte ? <a href="./register.html" style="color: var(--primary); font-weight: 600; text-decoration: none;">Créer un compte</a>
+        </div>
+        <div style="background: var(--muted); padding: 16px; border-radius: 8px; font-size:13px; color:#4a5568;">
+          <strong style="display: block; margin-bottom: 8px;">Comptes de test :</strong>
+          <p style="margin: 4px 0;">👤 Citoyen: citizen@ecocollect.com / password</p>
+          <p style="margin: 4px 0;">🔧 Admin: admin@ecocollect.com / password</p>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="./assets/js/auth.js"></script>
+  <script>
+    const form = document.getElementById('loginForm');
+    const errorBox = document.getElementById('error');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.classList.add('hidden');
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      try {
+        const session = await Auth.signIn(email, password);
+        if (session.role === 'admin') {
+          window.location.href = './dashboard.html';
+        } else {
+          window.location.href = './map.html';
+        }
+      } catch (err) {
+        errorBox.classList.remove('hidden');
+      }
+    });
+  </script>
+</body>
+</html>

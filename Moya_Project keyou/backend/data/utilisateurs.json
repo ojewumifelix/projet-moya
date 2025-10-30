@@ -1,0 +1,16 @@
+[
+    {
+        "nom": "Admin Test",
+        "email": "admin@ecocollect.com",
+        "role": "ramasseur",
+        "mot_de_passe": "$2y$12$2Ig0GCanoPBH1o2\/A.5y8O1fD3CKJQscvcQM4\/NHse62dUzy6Xqcm",
+        "id": "68fb61e06fff3"
+    },
+    {
+        "nom": "Citoyen Test",
+        "email": "citizen@ecocollect.com",
+        "role": "citoyen",
+        "mot_de_passe": "$2y$12$6DoUu7pDmMyjn.3CddJFYOud659qrrWnobn9KCohu5o4\/XcV9OASC",
+        "id": "68fb61e142a65"
+    }
+]

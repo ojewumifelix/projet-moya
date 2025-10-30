@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoCollect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <style>
+    .features { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 900px) { .features { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .features { grid-template-columns: 1fr; } }
+  </style>
+  <script defer src="./assets/js/auth.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+      <a href="./index.html" class="brand">
+        <div class="logo">🌱</div>
+        <div class="title">EcoCollect</div>
+      </a>
+      <nav class="nav" id="navLinks">
+        <a class="btn link" href="./map.html">Carte</a>
+        <a class="btn link" href="./dashboard.html">Dashboard</a>
+        <a class="btn" href="./login.html">Se connecter</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="overlay"></div>
+    <div class="content">
+      <div class="kicker">🌍 Gestion intelligente des déchets</div>
+      <h1>Transformez la gestion<br>de vos déchets urbains</h1>
+      <p class="lead">Visualisez en temps réel l'état des poubelles, signalez les problèmes et optimisez les collectes pour une ville plus propre et plus verte.</p>
+      <div style="display:flex; gap:16px; justify-content:center; margin-top:32px; flex-wrap: wrap;">
+        <a class="btn" href="./register.html" style="background: white; color: var(--primary); font-size: 16px; padding: 14px 32px;">✨ Commencer gratuitement</a>
+        <a class="btn" href="./map.html" style="background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); border: 2px solid white; font-size: 16px; padding: 14px 32px;">🗺️ Voir la carte</a>
+      </div>
+      <div style="margin-top: 48px; display: flex; gap: 40px; justify-content: center; flex-wrap: wrap;">
+        <div style="text-align: center;">
+          <div style="font-size: 36px; font-weight: 800; color: white;">500+</div>
+          <div style="color: rgba(255,255,255,0.8); font-size: 14px;">Poubelles surveillées</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="font-size: 36px; font-weight: 800; color: white;">98%</div>
+          <div style="color: rgba(255,255,255,0.8); font-size: 14px;">Taux de satisfaction</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="font-size: 36px; font-weight: 800; color: white;">24/7</div>
+          <div style="color: rgba(255,255,255,0.8); font-size: 14px;">Surveillance continue</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" style="padding: 60px 16px;">
+    <div style="text-align: center; margin-bottom: 48px;">
+      <h2 style="font-size: 36px; margin: 0 0 16px; color: var(--foreground);">Fonctionnalités principales</h2>
+      <p style="font-size: 18px; color: #718096; max-width: 600px; margin: 0 auto;">Tout ce dont vous avez besoin pour gérer efficacement vos déchets urbains</p>
+    </div>
+    <div class="grid features" style="gap:24px;">
+      <div class="card" style="padding: 32px; text-align: center;">
+        <div style="font-size: 48px; margin-bottom: 16px;">🗺️</div>
+        <h3 style="margin: 0 0 12px; font-size: 20px;">Carte interactive</h3>
+        <p style="color: #718096; line-height: 1.6; margin: 0;">Explorez les poubelles proches sur une carte en temps réel. Visualisez leur emplacement exact et leur état actuel.</p>
+      </div>
+      <div class="card" style="padding: 32px; text-align: center;">
+        <div style="font-size: 48px; margin-bottom: 16px;">⚡</div>
+        <h3 style="margin: 0 0 12px; font-size: 20px;">Signalement rapide</h3>
+        <p style="color: #718096; line-height: 1.6; margin: 0;">Signalez une poubelle pleine en un seul clic. Notifications instantanées aux équipes de collecte.</p>
+      </div>
+      <div class="card" style="padding: 32px; text-align: center;">
+        <div style="font-size: 48px; margin-bottom: 16px;">📊</div>
+        <h3 style="margin: 0 0 12px; font-size: 20px;">Tableau de bord Admin</h3>
+        <p style="color: #718096; line-height: 1.6; margin: 0;">Interface complète pour gérer les poubelles, planifier les collectes et analyser les données.</p>
+      </div>
+      <div class="card" style="padding: 32px; text-align: center;">
+        <div style="font-size: 48px; margin-bottom: 16px;">📍</div>
+        <h3 style="margin: 0 0 12px; font-size: 20px;">Géolocalisation précise</h3>
+        <p style="color: #718096; line-height: 1.6; margin: 0;">Ajoutez des poubelles directement sur la carte. Positionnement GPS ultra-précis.</p>
+      </div>
+      <div class="card" style="padding: 32px; text-align: center;">
+        <div style="font-size: 48px; margin-bottom: 16px;">📅</div>
+        <h3 style="margin: 0 0 12px; font-size: 20px;">Planification intelligente</h3>
+        <p style="color: #718096; line-height: 1.6; margin: 0;">Optimisez les tournées de collecte avec des plannings automatiques et des alertes proactives.</p>
+      </div>
+      <div class="card" style="padding: 32px; text-align: center;">
+        <div style="font-size: 48px; margin-bottom: 16px;">🔒</div>
+        <h3 style="margin: 0 0 12px; font-size: 20px;">Sécurité renforcée</h3>
+        <p style="color: #718096; line-height: 1.6; margin: 0;">Authentification sécurisée, rôles utilisateurs et protection des données personnelles.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 60px 20px; margin-top: 40px;">
+    <div class="container" style="text-align: center;">
+      <h2 style="font-size: 36px; margin: 0 0 16px; color: white;">Prêt à commencer ?</h2>
+      <p style="font-size: 18px; color: rgba(255,255,255,0.9); max-width: 600px; margin: 0 auto 32px;">Rejoignez des centaines d'utilisateurs qui optimisent déjà leur gestion des déchets</p>
+      <a class="btn" href="./register.html" style="background: white; color: var(--primary); font-size: 16px; padding: 14px 32px;">Créer un compte gratuit</a>
+    </div>
+  </section>
+
+  <footer style="background: #1a202c; color: white; padding: 40px 20px; margin-top: 0;">
+    <div class="container" style="text-align: center;">
+      <div style="margin-bottom: 24px;">
+        <div style="font-size: 24px; font-weight: 700; margin-bottom: 8px;">🌱 EcoCollect</div>
+        <p style="color: #a0aec0; margin: 0;">Gestion intelligente des déchets urbains</p>
+      </div>
+      <div style="color: #718096; font-size: 14px;">
+        <p style="margin: 0;">&copy; 2025 EcoCollect. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Simplify header links based on role
+    Auth.getSession().then(session => {
+      const nav = document.getElementById('navLinks');
+      if (!session) return;
+      if (session.role === 'admin') {
+        // admin keeps dashboard
+      } else {
+        const link = Array.from(nav.querySelectorAll('a')).find(a => a.getAttribute('href') === './dashboard.html');
+        if (link) link.remove();
+        // show settings for citizens
+        const settings = document.createElement('a');
+        settings.className = 'btn link';
+        settings.href = './settings.html';
+        settings.textContent = 'Paramètres';
+        nav.insertBefore(settings, nav.firstChild);
+      }
+    });
+  </script>
+  <script src="./assets/js/floating-chat.js"></script>
+</body>
+</html>
+

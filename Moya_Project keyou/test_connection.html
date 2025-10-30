@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de connexion au serveur</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .test-result {
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        .success {
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+        .error {
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+        .pending {
+            background-color: #fff3cd;
+            border-color: #ffeaa7;
+            color: #856404;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        pre {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 Test de connexion au serveur EcoCollect</h1>
+    
+    <button onclick="runTests()">Lancer les tests</button>
+    
+    <div id="results"></div>
+
+    <script>
+        const API_BASE = 'http://127.0.0.1:8000';
+        
+        async function runTests() {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '<h2>Tests en cours...</h2>';
+            
+            const tests = [
+                {
+                    name: 'Test 1: Connexion au serveur',
+                    url: `${API_BASE}/`,
+                    method: 'GET'
+                },
+                {
+                    name: 'Test 2: Accès au fichier login.html',
+                    url: `${API_BASE}/A/login.html`,
+                    method: 'GET'
+                },
+                {
+                    name: 'Test 3: Endpoint session.php',
+                    url: `${API_BASE}/backend/session.php`,
+                    method: 'GET'
+                },
+                {
+                    name: 'Test 4: Endpoint get_chat_messages.php',
+                    url: `${API_BASE}/backend/get_chat_messages.php`,
+                    method: 'GET'
+                }
+            ];
+            
+            for (const test of tests) {
+                await runTest(test, resultsDiv);
+            }
+        }
+        
+        async function runTest(test, resultsDiv) {
+            const testDiv = document.createElement('div');
+            testDiv.className = 'test-result pending';
+            testDiv.innerHTML = `<strong>${test.name}</strong><br>URL: ${test.url}<br>Status: En cours...`;
+            resultsDiv.appendChild(testDiv);
+            
+            try {
+                const response = await fetch(test.url, {
+                    method: test.method,
+                    credentials: 'include'
+                });
+                
+                const contentType = response.headers.get('content-type');
+                let data;
+                
+                if (contentType && contentType.includes('application/json')) {
+                    data = await response.json();
+                } else {
+                    const text = await response.text();
+                    data = text.substring(0, 200) + (text.length > 200 ? '...' : '');
+                }
+                
+                if (response.ok) {
+                    testDiv.className = 'test-result success';
+                    testDiv.innerHTML = `
+                        <strong>✅ ${test.name}</strong><br>
+                        URL: ${test.url}<br>
+                        Status: ${response.status} ${response.statusText}<br>
+                        <details>
+                            <summary>Réponse</summary>
+                            <pre>${JSON.stringify(data, null, 2)}</pre>
+                        </details>
+                    `;
+                } else {
+                    testDiv.className = 'test-result error';
+                    testDiv.innerHTML = `
+                        <strong>❌ ${test.name}</strong><br>
+                        URL: ${test.url}<br>
+                        Status: ${response.status} ${response.statusText}<br>
+                        <details>
+                            <summary>Réponse</summary>
+                            <pre>${JSON.stringify(data, null, 2)}</pre>
+                        </details>
+                    `;
+                }
+            } catch (error) {
+                testDiv.className = 'test-result error';
+                testDiv.innerHTML = `
+                    <strong>❌ ${test.name}</strong><br>
+                    URL: ${test.url}<br>
+                    Erreur: ${error.message}<br>
+                    <strong>Détails:</strong> ${error.stack || 'Aucun détail disponible'}
+                `;
+            }
+        }
+        
+        // Lancer les tests automatiquement au chargement
+        window.addEventListener('load', runTests);
+    </script>
+</body>
+</html>
